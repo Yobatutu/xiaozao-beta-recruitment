@@ -38,13 +38,12 @@ h2 { color: var(--heading); font-size: 1.4375rem; line-height: 34px; font-weight
 .participation-row > div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .participation-row h3 { color: #163e75; font-size: 1.03125rem; line-height: 1.6; font-weight: 700; }
 .participation-row p { color: var(--secondary); font-size: 1rem; line-height: 1.65; }
-.gift { position: relative; min-height: 174px; padding: 28px 25px 24px; isolation: isolate; }
+.gift { position: relative; display: flex; align-items: center; min-height: 180px; padding: 30px 25px; isolation: isolate; }
 .gift-background { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 100%; object-fit: fill; }
 .gift-copy { position: relative; z-index: 1; width: 58%; }
-.gift-kicker { color: #245181; font-size: .9375rem; line-height: 26.25px; }
-.gift h2 { color: #095fdb; font-size: 1.625rem; line-height: 37.7px; padding-bottom: 9px; }
-.gift-details { color: #465e7c; font-size: .875rem; line-height: 23.8px; }
-.gift-art { position: absolute; top: 0; right: 6px; width: 40%; max-width: 180px; height: auto; aspect-ratio: 1; transform: rotate(5deg); }
+.gift-kicker { color: #245181; font-size: clamp(.8125rem,3.6vw,.9375rem); line-height: 1.6; margin-bottom: 9px; }
+.gift h2 { color: #095fdb; font-size: clamp(1.875rem,9.2vw,2.5rem); font-weight: 800; line-height: 1.25; letter-spacing: .5px; white-space: nowrap; }
+.gift-art { position: absolute; top: 50%; right: 8px; width: 40%; max-width: 168px; height: auto; aspect-ratio: 1; transform: translateY(-50%) rotate(5deg); }
 .registration-cta { display: flex; flex-direction: column; gap: 12px; padding: 12px 25px 30px; background: linear-gradient(#f4fbff,#fff); }
 .signup-button { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 30px; background: linear-gradient(100deg,#007aff,#1360e7); color: #fff; font-size: 1.125rem; font-weight: 700; line-height: 1.5; padding: 13px 20px; text-decoration: none; box-shadow: 0 6px 15px #1b70d321; transition: filter .15s,transform .15s; }
 .signup-button:hover { filter: brightness(1.05); }
@@ -68,10 +67,8 @@ h2 { color: var(--heading); font-size: 1.4375rem; line-height: 34px; font-weight
 @media (max-width: 374px) {
   .introduction,.participation { padding-inline: 22px; }
   h2 { font-size: 1.3125rem; }
-  .gift { min-height: 186px; padding-inline: 22px; }
+  .gift { min-height: 164px; padding-inline: 22px; }
   .gift-copy { width: 57%; }
-  .gift-kicker { font-size: .875rem; }
-  .gift-art { top: 8px; right: 2px; }
   .selection-note { font-size: .8125rem; }
 }
 @media (prefers-reduced-motion: reduce) {
