@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0874ef">
+  <meta name="description" content="先让孩子愿意学，再帮孩子学得会。邀请您和孩子免费体验小灶课，和我们一起把小灶课打磨得更好。">
+  <title>小灶课 · 内测家庭招募</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#signup">前往报名问卷</a>
+  <main class="recruitment">
+    <header class="hero" aria-label="小灶课内测家庭招募，先让孩子愿意学，再帮孩子学得会">
+      <h1 class="visually-hidden">小灶课 · 内测家庭招募</h1>
+      <img src="./assets/hero.png" width="1122" height="1402" fetchpriority="high" alt="蓝天和书页前，孩子开心地向妈妈讲题：妈妈，这题我来讲！">
+    </header>
+
+    <section class="introduction" aria-labelledby="intro-title" data-figma-node="1915:40914">
+      <h2 id="intro-title">我们都盼着孩子主动说<span class="highlight">“这题我来讲！”</span></h2>
+      <p>可现实中，却常常是这样。</p>
+      <blockquote>
+        <p>催了才开始，没人盯就停。</p>
+        <p>每天都在学，却不知学会了多少。</p>
+      </blockquote>
+      <p>我们希望通过小灶课，不仅告诉孩子应该怎么学，更引导孩子更愿意学，让孩子多一份学习信心，也让家长少一点催促与焦虑。</p>
+      <p>想邀请您和孩子加入内测，我们一起把小灶课打磨得更好。</p>
+    </section>
+
+    <section class="participation" aria-labelledby="participation-title" data-figma-node="1915:40925">
+      <h2 id="participation-title">关于<span class="highlight">这次内测</span></h2>
+      <div class="participation-row">
+        <img src="./assets/book.svg" width="27" height="27" alt="">
+        <div><h3>免费参与</h3><p>和孩子一起体验小灶课，看看哪些地方让孩子感兴趣，哪些地方还有点难。</p></div>
+      </div>
+      <div class="participation-row">
+        <img src="./assets/clock.svg" width="27" height="27" alt="">
+        <div><h3>时间灵活</h3><p>建议每周体验约 3 小时，可自行安排。<br>内测不设固定参与期限。</p></div>
+      </div>
+      <div class="participation-row">
+        <img src="./assets/chat.svg" width="27" height="27" alt="">
+        <div><h3>微信沟通</h3><p>我们会通过微信和您聊聊孩子的体验，根据您的反馈改进小灶课。</p></div>
+      </div>
+    </section>
+
+    <section class="gift" aria-labelledby="gift-title" data-figma-node="1915:40955">
+      <img class="gift-background" src="./assets/gift-background.svg" width="390" height="174" alt="">
+      <div class="gift-copy">
+        <p class="gift-kicker">我们还为孩子准备了一份</p>
+        <h2 id="gift-title">神秘小礼物</h2>
+        <p class="gift-details">获得条件：待确认<br>发放时间：待确认</p>
+      </div>
+      <img class="gift-art" src="./assets/gift.png" width="1254" height="1254" alt="系着蓝色蝴蝶结的黄色礼盒">
+    </section>
+
+    <div class="registration-cta" data-figma-node="1915:40962">
+      <a class="signup-button" href="#signup" aria-controls="signup" aria-expanded="false">填写报名问卷</a>
+      <p class="selection-note">我们会通过问卷了解和筛选内测家庭。<br>入选后，我们会通过电话或微信联系您。</p>
+    </div>
+
+    <section id="signup" class="questionnaire" aria-labelledby="signup-title" tabindex="-1" hidden>
+      <div class="questionnaire-heading">
+        <h2 id="signup-title">填写<span class="highlight">报名问卷</span></h2>
+        <p>请花几分钟回答下面的问题，帮助我们了解孩子的学习情况和家庭的参与安排。信息仅用于内测筛选、联系及体验反馈沟通。</p>
+      </div>
+      <div class="questionnaire-embed" aria-busy="true">
+        <p class="questionnaire-loading" role="status">正在加载报名问卷…</p>
+        <iframe id="tencent-survey" title="小灶课内测报名问卷" data-src="https://wj.qq.com/edit/try?sid=29072975&amp;preview=tryPreview&amp;platform=mobile&amp;hash=zp72&amp;wj_lang=zhs" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="survey-alternative"><a href="https://wj.qq.com/edit/try?sid=29072975&amp;preview=tryPreview&amp;platform=mobile&amp;hash=zp72&amp;wj_lang=zhs" target="_blank" rel="noopener noreferrer">单独打开问卷</a></p>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
