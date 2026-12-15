@@ -1,0 +1,59 @@
+name: Import recruitment page
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/import-recruitment.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import-page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - name: Copy the approved recruitment page
+        env:
+          SOURCE_URL: https://xiaozao-beta-blue-h5.electcornbread512.chatgpt.site
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          for file in index.html styles.css app.js assets/hero.png assets/book.svg assets/chat.svg assets/gift.png assets/clock.svg assets/gift-background.svg; do
+            curl --fail --silent --show-error --location --max-time 60 --retry 2 --retry-delay 2 "$SOURCE_URL/$file" -o "$file"
+          done
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import re
+          page = Path('index.html')
+          html = page.read_text(encoding='utf-8')
+          html = re.sub(r'<script>\(function\(\)\{function c\(\)\{var b=a\.contentDocument.*?</script>(?=</body>)', '', html, count=1, flags=re.S)
+          page.write_text(html, encoding='utf-8')
+          PYTHON
+          touch .nojekyll
+          sha256sum --check <<'SHA256'
+          82e518b1e960d733c5c7585b7e17db32dab16e3e0e760e18e73e1c1457232bb4  index.html
+          6e819b69ad113e576013792888cabc649a991559e935564f203d2bc0dd44f085  styles.css
+          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .nojekyll
+          e81828e6ed2151f5f3cc30b60e310d952944b1ecf4c7d6fad702cd805d669ff9  app.js
+          7633fedc18baa8226093e000a603f1a8444dca7b4938a7140e2d689fdb46b30e  assets/hero.png
+          f84fd22b6abc375f32b495d1f1365b587d4354ccdee1bb0f046b3bb61a624292  assets/book.svg
+          b87820327a1a68b87dfa8b8dca2e5a1162c7a290eec9c52d347370da4d64c5d6  assets/chat.svg
+          88773c05d3328a470e242c6508d41b33d166b4b6ddea88ca2d26080e8bd57341  assets/gift.png
+          9497b35c1745811ca7223e90043c58a39ce729042f51204b26f2db32ac8b05e2  assets/clock.svg
+          0ff366f5cf8ca80fbea2d8a965e21d816975be184a03bdfa731883c35912aece  assets/gift-background.svg
+          SHA256
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html styles.css app.js assets .nojekyll
+          if git diff --cached --quiet; then
+            echo "The approved page files are already present."
+          else
+            git commit -m "Import approved recruitment page and assets"
+            git push origin HEAD:main
+          fi
